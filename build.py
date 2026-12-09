@@ -53,4 +53,4 @@ pub = format_datetime(datetime.fromisoformat(UPDATED).replace(hour=9, tzinfo=tim
 - [{title}]({SITE}/): 제품 규격·컬러, 시공 절차, 자주 묻는 질문, 견적 신청
 ''', encoding='utf-8')
 
-print(f'out/ 빌드 완료 — {SITE}  (FAQ {len(faq)}개, 수정일 {UPDATED})')
+print(f'out/ 빌드 완료: {SITE}  (FAQ {len(faq)}개, 수정일 {UPDATED})')
