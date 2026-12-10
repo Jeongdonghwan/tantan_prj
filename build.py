@@ -9,7 +9,7 @@ from email.utils import format_datetime
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-UPDATED = '2026-12-03'
+UPDATED = '2026-12-10'
 SITE = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8000').rstrip('/')
 ROOT = Path(__file__).parent
 SRC, OUT = ROOT / 'src', ROOT / 'out'
