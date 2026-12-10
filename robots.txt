@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: http://211.45.175.195:8097/sitemap.xml
