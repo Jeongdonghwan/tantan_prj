@@ -26,13 +26,13 @@ with sync_playwright() as p:
     # 2) 채워서 보내면 어드민 항목 이름으로 전송되고 완료 문구가 뜬다
     pg.fill('[name=name]', '홍길동'); pg.fill('[name=phone]', '010-1234-5678'); pg.fill('[name=region]', '서울 강서구')
     pg.fill('[name=apt]', '가나아파트 32평'); pg.check('[name=space][value=거실]'); pg.check('[name=space][value=주방]')
-    pg.check('[name=size][value="탄탄 800"]'); pg.check('[name=color][value=프렌치바닐라]'); pg.fill('[name=memo]', '주말 희망')
+    pg.check('[name=size][value="탄탄 800"]'); pg.check('[name=color][value=크림베이지]'); pg.fill('[name=memo]', '주말 희망')
     pg.check('[name=privacy_agreed]'); pg.click('#estimate-form button')
     pg.wait_for_function("document.querySelector('.form-msg').textContent.includes('접수되었습니다')")
     d = sent[0]
     assert d['name'] == '홍길동' and d['phone'] == '010-1234-5678' and d['region'] == '서울 강서구', d
     assert d['privacy_agreed'] is True and d['site_key'] == 'pk_test' and d['inquiry_type'] == '시공 견적' and d['website'] == '', d
-    for part in ('가나아파트 32평', '거실, 주방', '탄탄 800', '프렌치바닐라', '주말 희망'): assert part in d['message'], d['message']
+    for part in ('가나아파트 32평', '거실, 주방', '탄탄 800', '크림베이지', '주말 희망'): assert part in d['message'], d['message']
     assert pg.input_value('[name=name]') == '', '전송 뒤 폼이 비워지지 않음'
     # 3) 어드민이 거절하면 사유를 보여준다
     pg = b.new_page(); run(pg, True, (400, {'ok': False, 'error': 'phone_invalid'}))

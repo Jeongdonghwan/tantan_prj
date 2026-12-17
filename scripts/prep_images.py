@@ -24,7 +24,6 @@ mark = frac(logo, .13, .10, .87, .75); mark.thumbnail((240, 240)); mark.save(os.
 fv = Image.open(os.path.join(D, K + '.jpg'))      # 프렌치 바닐라: 왼쪽 생활 사진 / 오른쪽 표면
 sg = Image.open(os.path.join(D, K + '_01.jpg'))   # 솔리드 그레이
 mg = Image.open(os.path.join(D, K + '_02.png'))   # 미스트 그레이(라인업에 없음 — 생활 사진으로만)
-save(frac(sg, .015, .027, .490, .70).filter(ImageFilter.UnsharpMask(2, 120, 2)), 'hero.jpg', q=90)  # 아이가 뛰는 거실, 글자 위까지. 원본이 흐려 선명 보정만(줄이지 않음)
 save(frac(fv, .015, .027, .490, .56), 'life-baby.jpg', 1100)
 save(frac(mg, 0, 0, 1, .55), 'life-feet.jpg', 1100)
 save(frac(fv, .53, .20, .96, .95), 'color-french-vanilla.jpg', 800)  # 이름표 아래부터
