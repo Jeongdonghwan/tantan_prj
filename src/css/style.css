@@ -83,14 +83,7 @@ h2.left, .eyebrow-left { text-align: left; }
 
 /* 구조 카드 */
 .line-card { display: grid; grid-template-columns: 1fr 1.25fr; gap: 50px; align-items: center; text-align: left; max-width: 812px; margin: 60px auto 0; padding: 44px 48px; background: #fff; border: 1.5px solid var(--blue); border-radius: 22px; }
-.layers { display: grid; gap: 7px; counter-reset: l; }
-.layers li { counter-increment: l; padding: 13px 16px; font-weight: 700; font-size: 16px; border-radius: 6px; box-shadow: 0 3px 0 rgba(0, 0, 0, .08); }
-.layers li::before { content: counter(l) "  "; font-family: Poppins, sans-serif; opacity: .6; }
-.layers li:nth-child(1) { background: #eef5fb; }
-.layers li:nth-child(2) { background: var(--sky); }
-.layers li:nth-child(3) { background: #efe6d2; }
-.layers li:nth-child(4) { background: #a9cdea; }
-.layers li:nth-child(5) { background: #7fa9cf; color: #fff; }
+.structure { width: 100%; border-radius: 10% / 7%; }
 .ticks { margin-top: 20px; display: grid; gap: 10px; }
 .ticks li { display: flex; gap: 10px; align-items: center; font-size: 17px; font-weight: 500; }
 .ticks svg { background: var(--blue); color: #fff; border-radius: 50%; padding: 4px; stroke-width: 3; }
