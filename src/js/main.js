@@ -2,8 +2,6 @@
 const CONFIG = {
   tel: '',      // 예) '010-1234-5678'
   kakao: '',    // 예) 'https://pf.kakao.com/_xxxx/chat'
-  insta: '',    // 예) 'https://www.instagram.com/...'
-  blog: '',     // 예) 'https://blog.naver.com/...'
   api: '',      // 통합 상담 어드민 접수 주소 예) 'https://<어드민 도메인>/api/v1/inquiries'
   siteKey: '',  // 어드민 > 설정 > 사이트에서 발급한 공개키
 };

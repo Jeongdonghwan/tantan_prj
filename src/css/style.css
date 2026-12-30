@@ -1,6 +1,7 @@
 /* 탄탄매트 — 배치는 toddle-mat.imweb.me 기준, 색은 로고(스카이블루·딥블루) + 아이보리 */
 :root {
   --blue: #3b86c8;      /* 버튼·포인트 */
+  --navy: #1b2a4a;      /* 딥네이비 (떠 있는 버튼·하단 바) */
   --deep: #2d5f96;      /* 딥블루 (강조 글자) */
   --sky: #d7e8f5;       /* 카드 바탕 */
   --sky-2: #eaf3fa;
@@ -86,10 +87,10 @@ h2.left, .eyebrow-left { text-align: left; }
 .structure { width: 100%; border-radius: 10% / 7%; }
 .ticks { margin-top: 20px; display: grid; gap: 10px; }
 .ticks li { display: flex; gap: 10px; align-items: center; font-size: 17px; font-weight: 500; }
-.ticks svg { background: var(--blue); color: #fff; border-radius: 50%; padding: 4px; stroke-width: 3; }
+.ticks svg { flex: none; background: var(--blue); color: #fff; border-radius: 50%; padding: 4px; stroke-width: 3; }
 .line-card .draft { margin-top: 18px; }
-.clips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 812px; margin: 24px auto 0; }
-.clips video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r); background: #e9e4d8; }
+.clips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 812px; margin: 24px auto 0; }
+.clips video { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r); background: #e9e4d8; }
 .clips figcaption { margin-top: 10px; font-weight: 600; font-size: 16px; }
 
 /* 표 */
@@ -102,7 +103,7 @@ h2.left, .eyebrow-left { text-align: left; }
 .spec-notes b { color: var(--blue); margin-right: 8px; }
 
 /* 컬러 견본 */
-.swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px 76px; max-width: 900px; margin: 70px auto 0; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 60px 40px; max-width: 1080px; margin: 70px auto 0; }
 .swatches img { width: 100%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 2px 10px rgba(0, 0, 0, .1); }
 .swatches figcaption { margin-top: 26px; font-size: 15px; color: #555; }
 .swatches .en { display: block; margin: 12px 0 6px; font: 600 13px Poppins, sans-serif; letter-spacing: .1em; color: var(--deep); }
@@ -110,8 +111,12 @@ h2.left, .eyebrow-left { text-align: left; }
 
 /* 인증 */
 .cert { background: linear-gradient(180deg, #f3f4f6, #e4e6ea); }
-.certs { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 50px; }
-.certs li { background: #fff; padding: 22px 28px; font-size: 19px; font-weight: 700; border-radius: var(--r); box-shadow: 0 4px 14px rgba(0, 0, 0, .06); }
+.cert-docs { display: flex; justify-content: center; max-width: 980px; margin: 36px auto 0; }
+.cert-docs a { flex: 1; margin-left: -4%; box-shadow: 0 8px 22px rgba(0, 0, 0, .16); transition: translate .2s; }
+.cert-docs a:first-child { margin-left: 0; }
+.cert-docs a:hover { translate: 0 -10px; position: relative; z-index: 1; }
+.cert-txt { max-width: 812px; margin: 70px auto 0; text-align: left; }
+.cert-txt h2::before { content: ""; display: block; width: 46px; height: 4px; background: var(--blue); margin-bottom: 22px; }
 
 /* 평형 탭 */
 .tabs { max-width: 860px; margin: 36px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(0, 0, 0, .09); }
@@ -175,14 +180,10 @@ h2.left, .eyebrow-left { text-align: left; }
 .copy { margin-top: 22px; font-size: 13px; }
 
 /* 떠 있는 버튼 */
-.float { position: fixed; right: 24px; bottom: 44px; z-index: 9; display: grid; gap: 16px; }
-.float a { width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center; color: #fff; font: 700 17px Poppins, sans-serif; box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
-.float svg { width: 34px; height: 34px; }
-.f-tel { background: #1e9bf0; } .f-tel svg { fill: #fff; stroke: none; }
-.f-insta { background: #d6408d; }
-.f-blog { background: #2bc93f; }
-.f-kakao { background: #fee500; color: #3b1e1e !important; font-size: 15px !important; }
-.bottom { display: none; }
+.float { position: fixed; right: 24px; bottom: 44px; z-index: 9; display: grid; gap: 12px; }
+.float a { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 26px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; font-size: 17px; box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+.float a:hover { background: #24375f; }
+.float svg { width: 22px; height: 22px; }
 
 /* 등장 */
 .js [data-reveal] { opacity: 0; translate: 0 26px; transition: opacity .7s, translate .7s cubic-bezier(.2, .7, .2, 1); }
@@ -211,12 +212,14 @@ h2.left, .eyebrow-left { text-align: left; }
   .who { margin-top: 90px; gap: 76px 0; }
   .who article { flex-basis: 100%; }
   .who h3 { font-size: 23px; } .who p { font-size: 17px; }
-  .photos, .clips { grid-template-columns: 1fr; }
+  .photos { grid-template-columns: 1fr; }
+  .clips { grid-template-columns: 1fr 1fr; }
+  .clips figcaption { font-size: 14px; }
+  .cert-txt { margin-top: 44px; }
   .line-card { grid-template-columns: 1fr; padding: 30px 26px; gap: 30px; }
   .spec { font-size: 14px; } .spec th, .spec td { padding: 12px 6px; } .spec tbody th { white-space: nowrap; }
   .swatches { grid-template-columns: 1fr 1fr; gap: 40px 20px; margin-top: 40px; }
   .pill-label { font-size: 15px; padding: 3px 14px; }
-  .certs li { font-size: 16px; padding: 16px 20px; }
   .tabs label { font-size: 18px; padding: 14px 0; } .panes { padding: 30px 16px; }
   .steps { grid-template-columns: repeat(3, 1fr); gap: 34px 0; font-size: 15px; }
   .steps::before { display: none; }
@@ -226,11 +229,8 @@ h2.left, .eyebrow-left { text-align: left; }
   .form-hd, .form-bd { padding: 24px 18px; }
   .ft b:not(:first-child) { margin-left: 0; display: inline-block; }
   .ft p { line-height: 1.9; }
-  .float { right: 12px; bottom: 76px; gap: 10px; }
-  .float a { width: 48px; height: 48px; border-radius: 12px; font-size: 13px; }
-  .float svg { width: 26px; height: 26px; }
   body { padding-bottom: 58px; }
-  .bottom { position: fixed; inset: auto 0 0; z-index: 9; display: grid; grid-template-columns: 1fr 1fr; padding-bottom: env(safe-area-inset-bottom); background: var(--blue); }
-  .bottom a { padding: 16px 0; text-align: center; font-weight: 800; font-size: 16px; color: #fff; }
-  .bottom a:first-child { background: #fee500; color: #3b1e1e; }
+  .float { inset: auto 0 0; grid-template-columns: repeat(3, 1fr); gap: 1px; padding-bottom: env(safe-area-inset-bottom); background: var(--navy); }
+  .float a { padding: 16px 0; gap: 6px; border-radius: 0; box-shadow: none; font-size: 15px; }
+  .float svg { width: 18px; height: 18px; }
 }
